@@ -2,11 +2,11 @@
 pipeline {
     agent any
 
-    stages {
+    environment {
+        PATH = "C:\\Program Files\\nodejs;${env.PATH}"
+    }
 
-        environment {
-    PATH = "C:\\Program Files\\nodejs;${env.PATH}"
-}
+    stages {
 
         stage('Checkout') {
             steps {
@@ -16,11 +16,11 @@ pipeline {
         }
 
         stage('Verify Node.js') {
-    steps {
-        bat 'node --version'
-        bat 'npm --version'
-    }
-}
+            steps {
+                bat 'node --version'
+                bat 'npm --version'
+            }
+        }
 
         stage('Install Dependencies') {
             steps {
