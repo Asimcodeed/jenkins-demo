@@ -4,6 +4,10 @@ pipeline {
 
     stages {
 
+        environment {
+    PATH = "C:\\Program Files\\nodejs;${env.PATH}"
+}
+
         stage('Checkout') {
             steps {
                 checkout scm
